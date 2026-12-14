@@ -1,4 +1,4 @@
-# IC-4700 — Lenguajes de Programación
+# IC-4700 — Programming Languages
 
 <p align="center">
   <img alt="Racket" src="https://img.shields.io/badge/Racket-9F1D20?style=plastic&logo=racket&logoColor=white">
@@ -6,29 +6,29 @@
   <img alt="Erlang" src="https://img.shields.io/badge/Erlang-A90533?style=plastic&logo=erlang&logoColor=white">
   <img alt="Java" src="https://img.shields.io/badge/Java-ED8B00?style=plastic&logo=openjdk&logoColor=white">
   <img alt="C" src="https://img.shields.io/badge/C-555555?style=plastic&logo=c&logoColor=white">
-  <a href="LICENSE"><img alt="Licencia GPL-3.0" src="https://img.shields.io/github/license/tonys183/IC-4700-Lenguajes-Proyectos?style=plastic&label=Licencia&logo=opensourceinitiative&logoColor=white"></a>
+  <a href="LICENSE"><img alt="License GPL-3.0" src="https://img.shields.io/github/license/tonys183/IC-4700-Lenguajes-Proyectos?style=plastic&label=License&logo=opensourceinitiative&logoColor=white"></a>
 </p>
 
 <p align="center">
-  <a href="#proyecto-i-programación-genética">Proyecto I</a> · <a href="#proyecto-ii-mastermind">Proyecto II</a> · <a href="#proyecto-iii-motor-de-póker-horse">Proyecto III</a>
+  <a href="#project-i-genetic-programming">Project I</a> · <a href="#project-ii-mastermind">Project II</a> · <a href="#project-iii-horse-poker-engine">Project III</a>
 </p>
 
-Proyectos del curso Lenguajes de Programación (IC-4700), desarrollados con Racket/Scheme, Prolog, Erlang, Java y C. Los trabajos exploran distintos paradigmas y la integración de lenguajes para resolver problemas de búsqueda, generación de funciones y juegos.
+Projects for the Programming Languages course (IC-4700), developed with Racket/Scheme, Prolog, Erlang, Java, and C. The projects explore different paradigms and the integration of languages to solve problems involving search, function generation, and games.
 
-## Proyecto I (Programación genética)
+## Project I (Genetic programming)
 
-El proyecto consistía en generar una función de dos variables que aproximara un conjunto de puntos tridimensionales. A partir de muestras de la forma $(x, y, z)$, se buscaba una expresión capaz de producir valores cercanos a los observados, utilizando programación genética para mejorar sucesivamente una población de funciones candidatas.
+The project consisted of generating a function of two variables that approximated a set of three-dimensional points. Using samples of the form $(x, y, z)$, the goal was to find an expression capable of producing values close to those observed, using genetic programming to successively improve a population of candidate functions.
 
-Para resolverlo, se representaron las expresiones como árboles en Racket/Scheme y se implementaron mecanismos de generación aleatoria, evaluación del error, selección, elitismo, cruce y mutación. La evaluación contempla operaciones que pueden producir resultados inválidos, como divisiones entre cero o logaritmos fuera de su dominio. Además, se incorporó una visualización en tres dimensiones para comparar los puntos de entrada con la superficie de la mejor función y observar la evolución de la búsqueda.
+To solve the problem, expressions were represented as trees in Racket/Scheme, and mechanisms for random generation, error evaluation, selection, elitism, crossover, and mutation were implemented. The evaluation accounts for operations that may produce invalid results, such as division by zero or logarithms outside their domain. A three-dimensional visualization was also added to compare the input points with the surface of the best function and observe the evolution of the search.
 
-## Proyecto II (Mastermind)
+## Project II (Mastermind)
 
-El proyecto consistía en implementar el juego Mastermind y un jugador capaz de deducir un código secreto a partir de las pistas obtenidas en cada intento. Las respuestas distinguen los colores que coinciden en su posición de aquellos que aparecen en el código, pero en una posición diferente. El trabajo buscaba combinar la programación funcional y la lógica mediante dos módulos que pudieran interactuar por consola.
+The project consisted of implementing the game Mastermind and a player capable of deducing a secret code from the clues obtained with each guess. The responses distinguish colors that match in position from those that appear in the code in a different position. The project aimed to combine functional and logic programming through two modules that could interact through the console.
 
-La solución divide las responsabilidades entre Erlang y Prolog. El módulo en Erlang genera el código secreto, recibe los intentos y calcula las pistas; el jugador en Prolog conserva el historial de jugadas y busca combinaciones compatibles con las respuestas anteriores. Para reducir las posibilidades, utiliza restricciones y depuración de colores y posiciones, apoyándose en la generación de candidatos y el backtracking. La interacción se realiza trasladando los intentos y las pistas entre las consolas de ambos programas.
+The solution divides responsibilities between Erlang and Prolog. The Erlang module generates the secret code, receives guesses, and calculates clues, while the Prolog player keeps a record of guesses and searches for combinations consistent with previous responses. To narrow the possibilities, it uses constraints and eliminates colors and positions, relying on candidate generation and backtracking. The two programs interact by passing guesses and clues between their consoles.
 
-## Proyecto III (Motor de póker HORSE)
+## Project III (HORSE poker engine)
 
-El proyecto consistía en desarrollar un motor de póker para variantes del formato HORSE, combinando la programación orientada a objetos en Java con la programación estructurada en C. La propuesta debía coordinar jugadores, reparto de cartas, turnos, apuestas y distribución del pozo, además de evaluar las manos según las reglas de la modalidad de juego.
+The project consisted of developing a poker engine for variants of the HORSE format, combining object-oriented programming in Java with structured programming in C. The proposed engine had to coordinate players, dealing, turns, betting, and pot distribution, as well as evaluate hands according to the rules of the game variant.
 
-La implementación separa la interfaz gráfica y la coordinación de las partidas en Java del análisis de manos en C, conectando los componentes mediante sockets. El código Java organiza las cartas, jugadores, mesas, comandos de juego y manejo del pozo, mientras que el componente en C se encarga de evaluar las combinaciones de cartas. También se desarrolló un cliente gráfico con JavaFX que recibe las actualizaciones de la partida y permite al usuario interactuar con la mesa.
+The implementation separates the graphical interface and game coordination in Java from hand analysis in C, connecting the components through sockets. The Java code organizes cards, players, tables, game commands, and pot management, while the C component evaluates card combinations. A graphical client was also developed with JavaFX to receive game updates and allow the user to interact with the table.
